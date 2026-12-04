@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Juan Muñoz Fotografía</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: columna única tipo celular, portada editorial y tres puertas */
+:root{--bg:#fbf9f8;--card:#fff;--fg:#151213;--soft:#6d6366;--line:#e4dcde;--bordo:#7a1530;--on:#fff;
+--display:"Bodoni Moda",Didot,Georgia,serif;--body:Jost,Futura,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121011;--card:#1c1819;--fg:#f6f1f2;--soft:#b3a7aa;--line:#383033;--bordo:#d4607c;--on:#16080c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121011;--card:#1c1819;--fg:#f6f1f2;--soft:#b3a7aa;--line:#383033;--bordo:#d4607c;--on:#16080c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.55 var(--body)}
+main{max-width:520px;margin:auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:4.4rem;line-height:1;text-align:center}h1 i{color:var(--bordo)}
+h2{font-size:2rem;margin-bottom:6px}h3{font-size:1.2rem;margin:28px 0 10px}
+p{margin:6px 0}.soft{color:var(--soft)}.center{text-align:center}
+.note{font-size:13px;color:var(--soft);border:1px dashed var(--line);padding:8px 12px;text-align:center;margin-bottom:28px}
+button,.btn{font:500 15px var(--body);cursor:pointer;border:1px solid var(--bordo);background:var(--bordo);color:var(--on);padding:12px 18px;border-radius:2px}
+button.ghost{background:transparent;color:var(--bordo)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
+.door{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:18px;margin-top:12px;font-weight:300}
+.door b{display:block;font:500 1.45rem var(--display);color:var(--bordo)}
+.back{background:none;border:0;color:var(--soft);padding:0;margin-bottom:18px}
+label{display:block;font-weight:500;margin:18px 0 6px}
+input,textarea,select{width:100%;box-sizing:border-box;font:300 16px var(--body);padding:11px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:transparent;color:var(--fg);border-color:var(--line);font-weight:300;padding:8px 14px}
+.chips button[aria-pressed="true"]{background:var(--bordo);border-color:var(--bordo);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.grid div{aspect-ratio:1;overflow:hidden;background:var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover}.sealed img{filter:blur(14px) grayscale(1);transform:scale(1.2)}
+.box{background:var(--card);border:1px solid var(--line);padding:16px;margin-top:16px;overflow-wrap:anywhere}
+ol{list-style:none;padding:0;margin:0}ol li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+time{font:500 1.1rem var(--display);color:var(--bordo);font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:center;font-weight:300;margin:10px 0}.check input{width:18px;height:18px;accent-color:var(--bordo)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>input{flex:1;min-width:0}
+.count{font:500 3.4rem/1 var(--display);color:var(--bordo)}
+a{color:var(--bordo)}
+.item{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.item label{min-width:0;overflow-wrap:anywhere}.item .back{margin:0}
+</style>
+</head><body>
+<main>
+<section>
+<h1 style="font-size:clamp(2.4rem,12vw,3.4rem);margin-bottom:32px">Juan Muñoz<br><i style="font-size:.6em">Fotografía</i></h1>
+<h2>¿Tenemos su fecha?</h2><p class="soft">Cuéntennos lo básico y les confirmamos disponibilidad.</p>
+<form id="fc">
+<label for="cn">Nombres de los novios</label><input id="cn" required placeholder="Sofi y Tomi">
+<label for="cf">Fecha de la boda</label><input id="cf" type="date" required>
+<label for="ci">Cantidad aproximada de invitados</label><input id="ci" type="number" min="1" inputmode="numeric" required>
+<label for="cl">Lugar de la boda</label><input id="cl" required placeholder="Salón o finca, y localidad">
+<div class="row"><button>Preparar mensaje</button></div>
+</form>
+<div class="box" id="msgbox" hidden><p id="texto" style="white-space:pre-line"></p><div class="row"><a class="btn" id="wa" style="text-decoration:none;color:var(--on)">Abrir WhatsApp</a><button class="ghost" type="button" id="copiar">Copiar mensaje</button></div><p id="copiado" role="status"></p></div>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('fc').onsubmit=e=>{e.preventDefault();const f=$('cf').value.split('-').reverse().join('/');const t='¡Hola! Queremos consultar disponibilidad.\nSomos: '+$('cn').value+'\nFecha: '+f+'\nInvitados: '+$('ci').value+'\nLugar: '+$('cl').value;$('texto').textContent=t;$('wa').href='https://wa.me/5492615598071?text='+encodeURIComponent(t);$('copiado').textContent='';$('msgbox').hidden=false};
+$('copiar').onclick=()=>{const no=()=>$('copiado').textContent='Mantené apretado el texto para copiarlo.';try{navigator.clipboard.writeText($('texto').textContent).then(()=>$('copiado').textContent='Mensaje copiado.',no)}catch(e){no()}};
+</script>
+</body></html>
